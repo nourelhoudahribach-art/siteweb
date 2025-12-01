@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voir Posts et Stories Instagram</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        header {
+            text-align: center;
+            background-color: #e1306c;
+            color: white;
+            padding: 20px;
+        }
+        .feed {
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background-color: white;
+        }
+        .add-form {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .add-form input, .add-form select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        .add-form button {
+            background-color: #e1306c;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .add-form button:hover {
+            background-color: #c13584;
+        }
+        iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Voir les Posts et Stories Instagram</h1>
+        <p>Collez un lien pour afficher un post ou une story publique.</p>
+    </header>
+    
+    <div class="add-form">
+        <h2>Ajouter un Contenu</h2>
+        <select id="type">
+            <option value="post">Post</option>
+            <option value="story">Story (lien direct si disponible)</option>
+        </select>
+        <input type="url" id="link" placeholder="Collez le lien Instagram (e.g., https://www.instagram.com/p/...)" required>
+        <button onclick="addContent()">Ajouter</button>
+    </div>
+    
+    <div class="feed" id="feed">
+        <!-- Exemples d'embeds simulés (remplacez par de vrais codes d'embed) -->
+        <div class="item">
+            <h3>Exemple de Post</h3>
+            <p>Lien : https://www.instagram.com/p/example/</p>
+            <!-- Remplacez par un vrai embed : allez sur le post, cliquez "Partager" > "Intégrer" et collez le code ici -->
+            <iframe src="https://www.instagram.com/p/example/embed/" allowfullscreen></iframe>
+        </div>
+    </div>
+    
+    <script>
+        function addContent() {
+            const type = document.getElementById('type').value;
+            const link = document.getElementById('link').value;
+            if (!link) {
+                alert('Veuillez coller un lien valide !');
+                return;
+            }
+            // Simuler un embed (en réalité, générez un vrai code d'embed Instagram)
+            const embedCode = `<iframe src="${link}/embed/" allowfullscreen></iframe>`;
+            const feed = document.getElementById('feed');
+            const newItem = document.createElement('div');
+            newItem.className = 'item';
+            newItem.innerHTML = `<h3>${type.charAt(0).toUpperCase() + type.slice(1)}</h3><p>Lien : ${link}</p>${embedCode}`;
+            feed.insertBefore(newItem, feed.firstChild); // Ajouter en haut
+            document.getElementById('link').value = '';
+        }
+    </script>
+</body>
+</html>
